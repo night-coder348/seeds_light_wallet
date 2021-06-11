@@ -6,14 +6,12 @@ import 'package:seeds/v2/design/app_theme.dart';
 class FlatButtonLong extends StatelessWidget {
   final String title;
   final VoidCallback? onPressed;
-  final Color? color;
   final bool enabled;
 
   const FlatButtonLong({
     Key? key,
     required this.title,
     required this.onPressed,
-    this.color,
     this.enabled = true,
   }) : super(key: key);
 
@@ -23,15 +21,11 @@ class FlatButtonLong extends StatelessWidget {
       width: double.infinity,
       child: MaterialButton(
         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 10),
-        color: color ?? AppColors.green1,
+        color: AppColors.lightGreen6,
         disabledTextColor: AppColors.grey1,
         disabledColor: AppColors.darkGreen2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          side: BorderSide(color: enabled ? AppColors.green1 : AppColors.darkGreen2),
-        ),
-        child: Text(title,
-            style: color == null ? Theme.of(context).textTheme.buttonWhiteL : Theme.of(context).textTheme.buttonGreen1),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+        child: Text(title, style: Theme.of(context).textTheme.buttonWhiteL),
         onPressed: enabled ? onPressed : null,
       ),
     );
